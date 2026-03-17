@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ultra Premium Pharmaceutical</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --brand-blue: #29ABE2; /* O azul exato do seu rótulo */
+            --dark-gray: #1A1A1A;
+            --soft-white: #F8F9FA;
+            --border-color: #E0E0E0;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--soft-white);
+            color: var(--dark-gray);
+            overflow-x: hidden;
+        }
+
+        /* --- HEADER MODERNO --- */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            border-bottom: 3px solid var(--brand-blue);
+        }
+
+        .logo-area { display: flex; flex-direction: column; }
+        .logo-main { font-weight: 900; font-size: 22px; letter-spacing: 1px; color: var(--dark-gray); line-height: 1; }
+        .logo-sub { font-size: 12px; letter-spacing: 8px; color: var(--brand-blue); font-weight: 700; margin-top: 4px; }
+
+        .search-box {
+            flex-grow: 1;
+            margin: 0 15px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            background: #F0F2F5;
+            border: 1px solid transparent;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .search-box input:focus {
+            background: #FFF;
+            border-color: var(--brand-blue);
+            outline: none;
+            box-shadow: 0 0 8px rgba(41, 171, 226, 0.2);
+        }
+
+        .menu-trigger {
+            font-size: 28px;
+            color: var(--brand-blue);
+            cursor: pointer;
+        }
+
+        /* --- MENU LATERAL --- */
+        .side-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 85%;
+            max-width: 320px;
+            height: 100%;
+            background: white;
+            z-index: 2000;
+            transition: 0.5s cubic-bezier(0.77,0.2,0.05,1);
+            padding: 30px 0;
+            box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+        }
+
+        .side-menu.open { right: 0; }
+
+        .side-menu h3 {
+            padding: 0 25px;
+            font-size: 12px;
+            color: #BBB;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-direction: column;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .nav-links button {
+            background: none;
+            border: none;
+            text-align: left;
+            padding: 15px 25px;
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--dark-gray);
+            border-bottom: 1px solid #F0F0F0;
+            cursor: pointer;
+        }
+
+        .nav-links button:active { background: #F9F9F9; color: var(--brand-blue); }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+            display: none;
+            z-index: 1500;
+        }
+        .overlay.active { display: block; }
+
+        /* --- CONTAINER DE PRODUTOS --- */
+        .container {
+            padding: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            display: none;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        .product-card.active { display: block; animation: fadeInUp 0.6s ease; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+       /* Container da imagem */
+.img-wrapper {
+    background: #FFF;
+    padding: 0;           /* Removemos o padding interno para a imagem poder crescer */
+    text-align: center;
+    margin: 20px -30px;      /* Aumenta a margem em cima e embaixo da imagem */
+}
+.container {
+    padding: 50px 10px; /* O primeiro valor é cima/baixo, o segundo (10px) é o lateral */
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* A imagem em si */
+.img-wrapper img {
+    width: 100%;          /* Faz a imagem ocupar toda a largura disponível */
+    max-width: 450px;     /* Define um limite para não estourar em telas grandes */
+    height: auto;         /* Mantém a proporção correta sem achatar */
+    object-fit: contain;
+    transition: transform 0.3s ease; /* Efeito suave se quiser adicionar zoom depois */
+}
+        /* Efeito de foco na pesquisa dentro do menu */
+#mainSearch:focus {
+    border-color: #29ABE2 !important;
+    box-shadow: 0 0 10px rgba(41, 171, 226, 0.3);
+    outline: none;
+    background-color: #fff;
+}
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo-area">
+        <span class="logo-main">ULTRA PREMIUM</span>
+        <span class="logo-sub">PHARMACEUTICAL</span>
+    </div>
+    <div class="menu-trigger" onclick="toggleNav()">☰</div>
+</header>
+
+<div class="overlay" id="overlay" onclick="toggleNav()"></div>
+
+<nav class="side-menu" id="sideNav">
+    <h3>CATÁLOGO COMPLETO</h3>
+    
+    <div style="padding: 0 20px 20px 20px;">
+        <input type="text" id="mainSearch" placeholder="Pesquisar..." onkeyup="doSearch()" 
+               style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #ddd; font-size: 16px;">
+    </div>
+
+    <div class="nav-links" id="menuList">
+        <button onclick="show('trene')">TREN. E 200MG</button>
+        <button onclick="show('trena')">TREN. A 100MG</button>
+        <button onclick="show('dura')">DURATESTON 250MG</button>
+        <button onclick="show('deca')">DECANOATO 200MG</button>
+        <button onclick="show('oxan20')">OXANDROLONE 20MG</button>
+        <button onclick="show('oxan05')">OXANDROLONE 05MG</button>
+        <button onclick="show('oxan10')">OXANDROLONE 10MG</button>
+        <button onclick="show('wins')">WINSTROL 50MG/ML</button>
+        <button onclick="show('primo')">PRIMOBOLAN 100MG/ML</button>
+        <button onclick="show('npp')">NPP 100MG</button>
+        <button onclick="show('drosta')">DROSTANOLONE 100MG/ML</button>
+        <button onclick="show('dbol')">D-BOL 10MG</button>
+        <button onclick="show('enan')">ENANTHATE 250MG/ML</button>
+        <button onclick="show('tada')">TADALAFIL 5MG</button>
+        <button onclick="show('dbolml')">D-BOL 50MG/ML</button>
+        <button onclick="show('stan')">STAN 10MG</button>
+        <button onclick="show('sust')">SUSTANON 250MG/ML</button>
+        <button onclick="show('prop')">PROPTEST 100MG/ML</button>
+        <button onclick="show('bold')">BOLDENONE 200MG/ML</button>
+        <button onclick="show('nand')">NANDROLONE 200MG/ML</button>
+        <button onclick="show('therm')">THERMANITE FULL 30 CAPS</button>
+        <button onclick="show('clen')">CLENBUTEROL 20MCG/ML</button>
+
+    </div>
+</nav>
+
+<div class="container">
+    <div id="home" class="product-card active">
+    <div style="padding: 40px 25px; text-align: center;">
+        <div style="margin-bottom: 25px;" data-aos="zoom-in">
+            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2L3 7V12C3 17.5 7 21.3 12 22C17 21.3 21 17.5 21 12V7L12 2Z" fill="#29ABE2" fill-opacity="0.1" stroke="#29ABE2" stroke-width="2"/>
+                <path d="M9 12L11 14L15 10" stroke="#29ABE2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h2 style="color: var(--brand-blue); font-size: 14px; letter-spacing: 2px; margin-top: 10px;">PRODUTO AUTENTICADO</h2>
+        </div>
+
+        <h1 style="font-size: 24px; font-weight: 900; color: var(--dark-gray); margin-bottom: 15px;">Bem-vindo à Ultra Premium</h1>
+        
+        <p style="color: #666; line-height: 1.6; font-size: 15px; margin-bottom: 30px;">
+            Você acaba de validar a autenticidade do seu item. Nossa linha <b>Pharmaceutical</b> garante pureza máxima e resultados de alta performance.
+        </p>
+
+        <div style="background: #f4f4f4; padding: 20px; border-radius: 12px; border: 1px dashed #ccc;">
+            <p style="font-size: 14px; color: var(--dark-gray); margin: 0;">
+                📍 <b>Como navegar:</b><br>
+                Para encontrar informações específicas sobre o seu produto, clique nos <b>3 pontinhos (☰)</b> no topo direito e use a barra de busca.
+            </p>
+        </div>
+        
+        <div style="margin-top: 20px; color: var(--brand-blue); font-size: 20px; animation: bounce 2s infinite;">
+            ↗️
+        </div>
+    </div>
+</div>
+   <div id="trene" class="product-card">
+        <div style="padding: 30px 30px 10px 30px;">
+            <h2 style="color: var(--dark-gray); font-size: 28px; margin: 0; font-weight: 900;">TREN. E</h2>
+            <div style="background: var(--brand-blue); color: white; display: inline-block; padding: 4px 12px; border-radius: 4px; font-size: 14px; font-weight: bold; margin-top: 10px;">
+                200MG/ML
+            </div>
+        </div>
+
+        <div class="img-wrapper">
+            <img src="tren e.png" alt="Tren. E Ultra Premium">
+        </div>
+
+        <div style="padding: 0 30px 30px 30px;">
+            <p style="color: #666; line-height: 1.8; margin-top: 25px; font-size: 15px;">
+                O Enantato de Trembolona representa o ápice da potência anabólica na linha Ultra Premium. Por ser um éster de liberação gradual, é a escolha definitiva para protocolos de "offseason" limpo ou recomposição corporal severa. Sua capacidade de aumentar a eficiência alimentar e a retenção de nitrogênio resulta em uma densidade muscular granítica, força explosiva e uma transformação estética absoluta, mantendo o físico seco e livre de retenção hídrica.
+            </p>
+
+            <div style="margin-top: 30px;">
+                <h4 style="color: var(--brand-blue); text-transform: uppercase; font-size: 12px; letter-spacing: 1px; margin-bottom: 15px;">Principais Ativos</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">💎 Densidade</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🔥 Queima Fat</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🦾 Força Bruta</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">✂️ Pele Fina</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🧬 Síntese Proteica</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🧪 Eficiência Nutricional</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🔋 Recuperação Ultra</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🧱 Ganhos Sólidos</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   <div id="trena" class="product-card">
+        <div style="padding: 30px 30px 10px 30px;">
+            <h2 style="color: var(--dark-gray); font-size: 28px; margin: 0; font-weight: 900;">TREN. A</h2>
+            <div style="background: var(--brand-blue); color: white; display: inline-block; padding: 4px 12px; border-radius: 4px; font-size: 14px; font-weight: bold; margin-top: 10px;">
+                100MG/ML
+            </div>
+        </div>
+
+        <div class="img-wrapper">
+            <img src="tren a.png" alt="Tren. A Ultra Premium">
+        </div>
+
+        <div style="padding: 0 30px 30px 30px;">
+            <p style="color: #666; line-height: 1.8; margin-top: 25px; font-size: 15px;">
+                O Acetato de Trembolona é a ferramenta de elite para resultados imediatos e transformações de curto prazo. Por possuir um éster curto, sua absorção é instantânea, sendo amplamente utilizado em preparações e fases de finalização (contest). Ele promove uma dureza muscular incomparável, vascularização extrema e uma queima de gordura acelerada, mantendo o balanço nitrogenado positivo mesmo em dietas de alta restrição calórica.
+            </p>
+
+            <div style="margin-top: 30px;">
+                <h4 style="color: var(--brand-blue); text-transform: uppercase; font-size: 12px; letter-spacing: 1px; margin-bottom: 15px;">Principais Ativos</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🌪️ Ação Rápida</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">💎 Dureza</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">✂️ Definição</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🔥 Termogênico</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">💉 Vascularização</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🦾 Rigidez Muscular</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">⚡ Força Explosiva</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">💧 Anti-Retenção</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   <div id="deca" class="product-card">
+        <div style="padding: 30px 30px 10px 30px;">
+            <h2 style="color: var(--dark-gray); font-size: 28px; margin: 0; font-weight: 900;">DECANOATO</h2>
+            <div style="background: var(--brand-blue); color: white; display: inline-block; padding: 4px 12px; border-radius: 4px; font-size: 14px; font-weight: bold; margin-top: 10px;">
+                200MG/ML
+            </div>
+        </div>
+
+        <div class="img-wrapper">
+            <img src="deca.png" alt="Decanoato Ultra Premium">
+        </div>
+
+        <div style="padding: 0 30px 30px 30px;">
+            <p style="color: #666; line-height: 1.8; margin-top: 25px; font-size: 15px;">
+                O Decanoato de Nandrolona é o padrão ouro absoluto para ciclos de volume e construção de massa bruta. Sua ação prolongada permite um ambiente anabólico constante, otimizando drasticamente a síntese proteica e a retenção de nitrogênio. Além do seu poder hipertrófico, é inigualável no suporte à saúde articular, promovendo a síntese de colágeno e a retenção de fluidos sinoviais, o que protege o atleta durante treinos de alta carga e intensidade.
+            </p>
+
+            <div style="margin-top: 30px;">
+                <h4 style="color: var(--brand-blue); text-transform: uppercase; font-size: 12px; letter-spacing: 1px; margin-bottom: 15px;">Principais Ativos</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🏗️ Volume Bruto</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🦴 Saúde Articular</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">💪 Síntese Proteica</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🔋 Recuperação</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🧬 Balanço Nitrogenado</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🧱 Ganhos Sólidos</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🛡️ Proteção Tecidual</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">📈 Performance Off</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="oxan20" class="product-card">
+        <div style="padding: 30px 30px 10px 30px;">
+            <h2 style="color: var(--dark-gray); font-size: 28px; margin: 0; font-weight: 900;">OXANDROLONE</h2>
+            <div style="background: var(--brand-blue); color: white; display: inline-block; padding: 4px 12px; border-radius: 4px; font-size: 14px; font-weight: bold; margin-top: 10px;">
+                20MG / TABLET
+            </div>
+        </div>
+
+        <div class="img-wrapper">
+            <img src="oxan20.png" alt="Oxandrolone 20mg Ultra Premium">
+        </div>
+
+        <div style="padding: 0 30px 30px 30px;">
+            <p style="color: #666; line-height: 1.8; margin-top: 25px; font-size: 15px;">
+                A Oxandrolona de 20mg é a dosagem de referência para protocolos avançados que exigem um aumento significativo de força e síntese proteica sem os efeitos colaterais de substâncias mais agressivas. Considerada um dos fármacos mais nobres do mercado, ela é indispensável para a manutenção da massa magra em dietas restritivas, promovendo um aspecto muscular "polido", denso e com vascularização aparente, além de acelerar a recuperação pós-treino sem causar retenção hídrica.
+            </p>
+
+            <div style="margin-top: 30px;">
+                <h4 style="color: var(--brand-blue); text-transform: uppercase; font-size: 12px; letter-spacing: 1px; margin-bottom: 15px;">Principais Ativos</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">⚔️ Força Explosiva</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">✂️ Definição Seca</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🦾 Preservação Muscular</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">⚡ Metabolismo Ativo</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🧬 Síntese de Fosfocreatina</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">💎 Densidade Muscular</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🔋 Recuperação Rápida</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">💉 Vascularização</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   <div id="oxan05" class="product-card">
+        <div style="padding: 30px 30px 10px 30px;">
+            <h2 style="color: var(--dark-gray); font-size: 28px; margin: 0; font-weight: 900;">OXANDROLONE</h2>
+            <div style="background: var(--brand-blue); color: white; display: inline-block; padding: 4px 12px; border-radius: 4px; font-size: 14px; font-weight: bold; margin-top: 10px;">
+                05MG / TABLET
+            </div>
+        </div>
+
+        <div class="img-wrapper">
+            <img src="oxan05.png" alt="Oxandrolone 05mg Ultra Premium">
+        </div>
+
+        <div style="padding: 0 30px 30px 30px;">
+            <p style="color: #666; line-height: 1.8; margin-top: 25px; font-size: 15px;">
+                A dosagem de 05mg é o padrão de excelência para o público feminino e atletas iniciantes que priorizam a estética com margem de segurança total. Este fármaco nobre atua na modulação do tônus muscular e na oxidação de gordura localizada, proporcionando um visual denso, "polido" e seco. Sua estrutura molecular garante uma baixíssima taxa de virilização, sendo a escolha ideal para protocolos de definição (Wellness/Bikini) e manutenção de massa magra em dietas hipocalóricas, sem comprometer a saúde metabólica.
+            </p>
+
+            <div style="margin-top: 30px;">
+                <h4 style="color: var(--brand-blue); text-transform: uppercase; font-size: 12px; letter-spacing: 1px; margin-bottom: 15px;">Principais Ativos</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🌸 Ciclo Feminino</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🍑 Tônus Muscular</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">✂️ Queima Visceral</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🛡️ Baixo Colateral</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">💎 Look Polido</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🔋 Síntese de ATP</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🧬 Anti-Catabolismo</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">💧 Zero Retenção</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   <div id="oxan10" class="product-card">
+        <div style="padding: 30px 30px 10px 30px;">
+            <h2 style="color: var(--dark-gray); font-size: 28px; margin: 0; font-weight: 900;">OXANDROLONE</h2>
+            <div style="background: var(--brand-blue); color: white; display: inline-block; padding: 4px 12px; border-radius: 4px; font-size: 14px; font-weight: bold; margin-top: 10px;">
+                10MG / TABLET
+            </div>
+        </div>
+
+        <div class="img-wrapper">
+            <img src="oxan10.png" alt="Oxandrolone 10mg Ultra Premium">
+        </div>
+
+        <div style="padding: 0 30px 30px 30px;">
+            <p style="color: #666; line-height: 1.8; margin-top: 25px; font-size: 15px;">
+                A dosagem de 10mg representa o equilíbrio exato entre performance e segurança, sendo a escolha estratégica para ajustes de dosagem precisos. Amplamente utilizada em protocolos de "ponte" entre ciclos ou como base anabólica para atletas que buscam ganhos constantes de massa muscular de qualidade. Sua ação otimiza o balanço nitrogenado sem causar sobrecarga hepática significativa, garantindo um físico denso, vascularizado e com alta definição, mantendo a homeostase do organismo durante todo o processo de transformação.
+            </p>
+
+            <div style="margin-top: 30px;">
+                <h4 style="color: var(--brand-blue); text-transform: uppercase; font-size: 12px; letter-spacing: 1px; margin-bottom: 15px;">Principais Ativos</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">⚖️ Equilíbrio</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🏗️ Ganhos Sólidos</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">⚡ Síntese Leve</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🦾 Versatilidade</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">💉 Vascularização</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🧱 Densidade</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🛡️ Segurança Hepática</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🧬 Retenção de Nitrogênio</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   <div id="primo" class="product-card">
+        <div style="padding: 30px 30px 10px 30px;">
+            <h2 style="color: var(--dark-gray); font-size: 28px; margin: 0; font-weight: 900;">PRIMOBOLAN</h2>
+            <div style="background: var(--brand-blue); color: white; display: inline-block; padding: 4px 12px; border-radius: 4px; font-size: 14px; font-weight: bold; margin-top: 10px;">
+                100MG/ML
+            </div>
+        </div>
+
+        <div class="img-wrapper">
+            <img src="primo.png" alt="Primobolan Ultra Premium">
+        </div>
+
+        <div style="padding: 0 30px 30px 30px;">
+            <p style="color: #666; line-height: 1.8; margin-top: 25px; font-size: 15px;">
+                O Metenolona (Primobolan) é reconhecido mundialmente como o fármaco mais nobre, seguro e refinado do cenário anabólico. Essencial para protocolos de alta performance que não abrem mão da saúde, ele promove ganhos reais de tecido muscular com zero retenção hídrica ou aromatização. Sua ação é focada na construção de um físico denso, atlético e com estética "dry" (seca), sendo a escolha predileta de atletas de elite para a manutenção da massa magra e refinamento dos detalhes musculares em fases de pré-contest ou cruise.
+            </p>
+
+            <div style="margin-top: 30px;">
+                <h4 style="color: var(--brand-blue); text-transform: uppercase; font-size: 12px; letter-spacing: 1px; margin-bottom: 15px;">Diferenciais & Ativos</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">💎 Ganho Limpo</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🛡️ Alta Segurança</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">✂️ Estética Dry</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🦾 Densidade</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🧬 Retenção de Nitrogênio</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🚫 Zero Aromatização</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🥇 Pureza Farmacêutica</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">⚖️ Homeostase</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<div id="drosta" class="product-card">
+        <div style="padding: 30px 30px 10px 30px;">
+            <h2 style="color: var(--dark-gray); font-size: 28px; margin: 0; font-weight: 900;">DROSTANOLONE</h2>
+            <div style="background: var(--brand-blue); color: white; display: inline-block; padding: 4px 12px; border-radius: 4px; font-size: 14px; font-weight: bold; margin-top: 10px;">
+                100MG/ML
+            </div>
+        </div>
+
+        <div class="img-wrapper">
+            <img src="drost 1.png" alt="Drostanolone Ultra Premium">
+        </div>
+
+        <div style="padding: 0 30px 30px 30px;">
+            <p style="color: #666; line-height: 1.8; margin-top: 25px; font-size: 15px;">
+                O Propionato de Drostanolona (Masteron) é o finalizador de ciclos mais cobiçado da linha Ultra Premium. Sua principal função é a remoção da retenção hídrica subcutânea, realçando cada detalhe muscular com uma rigidez e densidade granítica. Devido às suas propriedades anti-estrogênicas leves, ele atua "polindo" o físico, sendo o fármaco indispensável para alcançar o aspecto de pele fina e look de palco, além de promover ganhos de força explosiva sem alteração no peso bruto.
+            </p>
+
+            <div style="margin-top: 30px;">
+                <h4 style="color: var(--brand-blue); text-transform: uppercase; font-size: 12px; letter-spacing: 1px; margin-bottom: 15px;">Diferenciais & Ativos</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">💎 Rigidez Muscular</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">💧 Anti-Retenção</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">✂️ Look de Palco</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🔋 Ganho de Força</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🛡️ Anti-Estrogênico</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🔥 Definição Extrema</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">💉 Vascularização</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🦾 Densidade Real</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="dbol" class="product-card">
+        <div style="padding: 30px 30px 10px 30px;">
+            <h2 style="color: var(--dark-gray); font-size: 28px; margin: 0; font-weight: 900;">D-BOL</h2>
+            <div style="background: var(--brand-blue); color: white; display: inline-block; padding: 4px 12px; border-radius: 4px; font-size: 14px; font-weight: bold; margin-top: 10px;">
+                10MG / TABLET
+            </div>
+        </div>
+
+        <div class="img-wrapper">
+            <img src="d-bol b.png" alt="D-Bol 10mg Ultra Premium">
+        </div>
+
+        <div style="padding: 0 30px 30px 30px;">
+            <p style="color: #666; line-height: 1.8; margin-top: 25px; font-size: 15px;">
+                O Dianabol (Metandrostenolona) é o agente anabólico por excelência para quem busca transformações rápidas e massivas. Considerado o "pai" dos orais, ele atua drasticamente na retenção de nitrogênio e na glicogenólise, resultando em um ganho explosivo de força bruta e volume muscular desde a primeira semana. É a ferramenta estratégica indispensável para iniciar ciclos de "bulking" pesado (kickstart), proporcionando um ambiente hormonal altamente favorável à síntese proteica e à quebra de platôs de treinamento.
+            </p>
+
+            <div style="margin-top: 30px;">
+                <h4 style="color: var(--brand-blue); text-transform: uppercase; font-size: 12px; letter-spacing: 1px; margin-bottom: 15px;">Principais Ativos</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🏗️ Massa Bruta</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🚀 Explosão de Força</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🧬 Balanço Nitrogenado</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🔋 Pump Intramuscular</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🧪 Kickstart de Ciclo</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🥩 Eficiência Proteica</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">⚡ Recuperação Ágil</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🦾 Quebra de Platô</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<div id="enan" class="product-card">
+        <div style="padding: 30px 30px 10px 30px;">
+            <h2 style="color: var(--dark-gray); font-size: 28px; margin: 0; font-weight: 900;">ENANTHATE</h2>
+            <div style="background: var(--brand-blue); color: white; display: inline-block; padding: 4px 12px; border-radius: 4px; font-size: 14px; font-weight: bold; margin-top: 10px;">
+                250MG/ML
+            </div>
+        </div>
+
+        <div class="img-wrapper">
+            <img src="enan.png" alt="Enanthate Ultra Premium">
+        </div>
+
+        <div style="padding: 0 30px 30px 30px;">
+            <p style="color: #666; line-height: 1.8; margin-top: 25px; font-size: 15px;">
+                O Enantato de Testosterona é o pilar fundamental e a base essencial para qualquer protocolo de alta performance. Como um éster de ação prolongada, ele garante a manutenção de níveis hormonais estáveis e suprafisiológicos, otimizando a recuperação sistêmica e o vigor físico. Sua versatilidade o torna indispensável tanto em fases de bulking agressivo quanto em cutting, provendo o suporte anabólico necessário para ganhos consistentes de massa muscular, força bruta e uma sensação incomparável de bem-estar e performance.
+            </p>
+
+            <div style="margin-top: 30px;">
+                <h4 style="color: var(--brand-blue); text-transform: uppercase; font-size: 12px; letter-spacing: 1px; margin-bottom: 15px;">Principais Ativos</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">💪 Base Anabólica</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🔋 Vigor e Libido</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🏗️ Síntese Muscular</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">⏳ Liberação Gradual</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🚀 Ganho de Força</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🧬 Balanço de Nitrogênio</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🧪 Estabilidade Hormonal</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">⚡ Recuperação Ativa</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="tada" class="product-card">
+        <div style="padding: 30px 30px 10px 30px;">
+            <h2 style="color: var(--dark-gray); font-size: 28px; margin: 0; font-weight: 900;">TADALAFIL</h2>
+            <div style="background: var(--brand-blue); color: white; display: inline-block; padding: 4px 12px; border-radius: 4px; font-size: 14px; font-weight: bold; margin-top: 10px;">
+                5MG / TABLET
+            </div>
+        </div>
+
+        <div class="img-wrapper">
+            <img src="tada.png" alt="Tadalafil Ultra Premium">
+        </div>
+
+        <div style="padding: 0 30px 30px 30px;">
+            <p style="color: #666; line-height: 1.8; margin-top: 25px; font-size: 15px;">
+                O Tadalafil na dosagem de 5mg é uma ferramenta indispensável para a otimização da performance diária e longevidade do atleta. Atuando como um potente inibidor da PDE5, ele promove o relaxamento endotelial e melhora significativamente a oxigenação muscular e a vascularização periférica. Além do "pump" muscular persistente durante e após os treinos, seu uso contínuo auxilia no controle da pressão arterial, melhora o fluxo sanguíneo sistêmico e acelera a entrega de nutrientes para os tecidos, tornando-o um aliado estratégico para a saúde cardiovascular e estética funcional.
+            </p>
+
+            <div style="margin-top: 30px;">
+                <h4 style="color: var(--brand-blue); text-transform: uppercase; font-size: 12px; letter-spacing: 1px; margin-bottom: 15px;">Benefícios & Ativos</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🩸 Fluxo Sanguíneo</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">💉 Vasodilatação</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🔥 Pump Superior</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🔋 Recuperação</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🫀 Saúde Vascular</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🥩 Nutrição Muscular</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">⚡ Performance Diária</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">📉 Pressão sob Controle</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="dbolml" class="product-card">
+        <div style="padding: 30px 30px 10px 30px;">
+            <h2 style="color: var(--dark-gray); font-size: 28px; margin: 0; font-weight: 900;">D-BOL (INJET)</h2>
+            <div style="background: var(--brand-blue); color: white; display: inline-block; padding: 4px 12px; border-radius: 4px; font-size: 14px; font-weight: bold; margin-top: 10px;">
+                50MG/ML
+            </div>
+        </div>
+
+        <div class="img-wrapper">
+            <img src="d-bol.png" alt="D-Bol Injetável Ultra Premium">
+        </div>
+
+        <div style="padding: 0 30px 30px 30px;">
+            <p style="color: #666; line-height: 1.8; margin-top: 25px; font-size: 15px;">
+                A versão injetável do Dianabol representa o ápice da potência anabólica para ganhos imediatos. Ao evitar a primeira passagem pelo fígado, oferece uma biodisponibilidade superior e uma resposta fisiológica muito mais agressiva que a versão oral. É a escolha definitiva para atletas que buscam um aumento brutal de força e volume muscular em tempo recorde, promovendo um pump intramuscular denso e uma síntese proteica acelerada, mantendo a integridade metabólica de forma mais eficiente.
+            </p>
+
+            <div style="margin-top: 30px;">
+                <h4 style="color: var(--brand-blue); text-transform: uppercase; font-size: 12px; letter-spacing: 1px; margin-bottom: 15px;">Principais Ativos</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🏗️ Hipertrofia Aguda</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">⚡ Força Extrema</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🛡️ Menor Hepatox.</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🚀 Síntese Rápida</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🧪 Alta Biodisponibilidade</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🔋 Pump Volumizador</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🧬 Retenção de Nitrogênio</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🧱 Volume Imediato</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<div id="stan" class="product-card">
+        <div style="padding: 30px 30px 10px 30px;">
+            <h2 style="color: var(--dark-gray); font-size: 28px; margin: 0; font-weight: 900;">STAN</h2>
+            <div style="background: var(--brand-blue); color: white; display: inline-block; padding: 4px 12px; border-radius: 4px; font-size: 14px; font-weight: bold; margin-top: 10px;">
+                10MG / TABLET
+            </div>
+        </div>
+
+        <div class="img-wrapper">
+            <img src="stan.png" alt="Stan 10mg Ultra Premium">
+        </div>
+
+        <div style="padding: 0 30px 30px 30px;">
+            <p style="color: #666; line-height: 1.8; margin-top: 25px; font-size: 15px;">
+                O Estanozolol oral (Winstrol) é a ferramenta definitiva para quem busca o máximo em definição muscular e refinamento estético. Sua ação única na redução da SHBG (globulina fixadora de hormônios sexuais) aumenta a disponibilidade de outros fármacos no organismo, potencializando todo o ciclo. É indispensável para fases de finalização, garantindo um aspecto de "pele fina", dureza muscular granítica e vascularização aparente, tudo isso com zero retenção hídrica e um impacto direto na lipólise.
+            </p>
+
+            <div style="margin-top: 30px;">
+                <h4 style="color: var(--brand-blue); text-transform: uppercase; font-size: 12px; letter-spacing: 1px; margin-bottom: 15px;">Principais Ativos</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">✂️ Definição</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">💎 Dureza</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">💉 Vascularização</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">💧 Zero Retenção</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">📉 Redução de SHBG</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🦾 Densidade Seca</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🔥 Queima de Gordura</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🧬 Potencializador de Ciclo</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   <div id="sust" class="product-card">
+        <div style="padding: 30px 30px 10px 30px;">
+            <h2 style="color: var(--dark-gray); font-size: 28px; margin: 0; font-weight: 900;">SUSTANON</h2>
+            <div style="background: var(--brand-blue); color: white; display: inline-block; padding: 4px 12px; border-radius: 4px; font-size: 14px; font-weight: bold; margin-top: 10px;">
+                250MG/ML
+            </div>
+        </div>
+
+        <div class="img-wrapper">
+            <img src="sust.png" alt="Sustanon Ultra Premium">
+        </div>
+
+        <div style="padding: 0 30px 30px 30px;">
+            <p style="color: #666; line-height: 1.8; margin-top: 25px; font-size: 15px;">
+                O Sustanon é a engenharia hormonal definitiva, composta por um blend inteligente de quatro ésteres de testosterona com diferentes tempos de absorção. Esta sinergia exclusiva proporciona uma liberação imediata de energia e potência, mantendo os níveis anabólicos elevados e estáveis por períodos prolongados. É a escolha de elite para protocolos de bulking, garantindo uma explosão de força nos primeiros dias e ganhos sólidos de massa muscular sustentada, além de uma recuperação sistêmica superior e aumento drástico da libido e vigor físico.
+            </p>
+
+            <div style="margin-top: 30px;">
+                <h4 style="color: var(--brand-blue); text-transform: uppercase; font-size: 12px; letter-spacing: 1px; margin-bottom: 15px;">Principais Ativos</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🚀 Ação Híbrida</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🏗️ Bulking</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">⚡ Força Imediata</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🔋 Vigor Total</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🧬 Mix de 4 Ésteres</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🧱 Volume Sustentado</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🧪 Estabilidade Plasmática</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">💪 Hipertrofia Rápida</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   <div id="prop" class="product-card">
+        <div style="padding: 30px 30px 10px 30px;">
+            <h2 style="color: var(--dark-gray); font-size: 28px; margin: 0; font-weight: 900;">PROPTEST</h2>
+            <div style="background: var(--brand-blue); color: white; display: inline-block; padding: 4px 12px; border-radius: 4px; font-size: 14px; font-weight: bold; margin-top: 10px;">
+                100MG/ML
+            </div>
+        </div>
+
+        <div class="img-wrapper">
+            <img src="prop.png" alt="Proptest Ultra Premium">
+        </div>
+
+        <div style="padding: 0 30px 30px 30px;">
+            <p style="color: #666; line-height: 1.8; margin-top: 25px; font-size: 15px;">
+                O Propionato de Testosterona é a versão de éster curto mais versátil e dinâmica da linha Ultra Premium. Com um pico de ação ultra rápido, ele permite um controle hormonal milimétrico, sendo a escolha ideal para protocolos de queima de gordura e ganho de massa seca. Por sua rápida liberação e saída do organismo, minimiza drasticamente a retenção hídrica e os efeitos colaterais relacionados à aromatização, proporcionando um físico denso, vascularizado e pronto para fases de finalização ou cutting agressivo.
+            </p>
+
+            <div style="margin-top: 30px;">
+                <h4 style="color: var(--brand-blue); text-transform: uppercase; font-size: 12px; letter-spacing: 1px; margin-bottom: 15px;">Principais Ativos</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">⚡ Pico Rápido</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">✂️ Massa Seca</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">💧 Menor Retenção</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🦾 Controle Total</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">💉 Vascularização</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🔥 Lipólise Acentuada</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🧬 Biodisponibilidade</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🔋 Energia Imediata</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   <div id="bold" class="product-card">
+        <div style="padding: 30px 30px 10px 30px;">
+            <h2 style="color: var(--dark-gray); font-size: 28px; margin: 0; font-weight: 900;">BOLDENONE</h2>
+            <div style="background: var(--brand-blue); color: white; display: inline-block; padding: 4px 12px; border-radius: 4px; font-size: 14px; font-weight: bold; margin-top: 10px;">
+                200MG/ML
+            </div>
+        </div>
+
+        <div class="img-wrapper">
+            <img src="bold.png" alt="Boldenone Ultra Premium">
+        </div>
+
+        <div style="padding: 0 30px 30px 30px;">
+            <p style="color: #666; line-height: 1.8; margin-top: 25px; font-size: 15px;">
+                O Undecilenato de Boldenona é o fármaco de escolha para atletas que buscam uma evolução estética constante, sólida e com alto nível de detalhamento. Reconhecida por promover um aumento notável na vascularização e na densidade muscular, a Boldenona atua de forma progressiva, sendo ideal para ciclos de longa duração (bulking limpo). Além de estimular o apetite — fator crucial para o ganho de massa — ela melhora significativamente a resistência muscular através do aumento na produção de glóbulos vermelhos, permitindo treinos mais intensos e volumosos.
+            </p>
+
+            <div style="margin-top: 30px;">
+                <h4 style="color: var(--brand-blue); text-transform: uppercase; font-size: 12px; letter-spacing: 1px; margin-bottom: 15px;">Principais Ativos</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">💉 Vascularização</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🏃 Resistência</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🏗️ Ganhos Sólidos</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🥩 Aumento de Apetite</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🩸 Oxigenação Tecidual</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">💎 Densidade Muscular</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🧬 Síntese Proteica</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">⏳ Longa Duração</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="nand" class="product-card">
+        <div style="padding: 30px 30px 10px 30px;">
+            <h2 style="color: var(--dark-gray); font-size: 28px; margin: 0; font-weight: 900;">NANDROLONE</h2>
+            <div style="background: var(--brand-blue); color: white; display: inline-block; padding: 4px 12px; border-radius: 4px; font-size: 14px; font-weight: bold; margin-top: 10px;">
+                200MG/ML
+            </div>
+        </div>
+
+        <div class="img-wrapper">
+            <img src="nand.png" alt="Nandrolone Ultra Premium">
+        </div>
+
+        <div style="padding: 0 30px 30px 30px;">
+            <p style="color: #666; line-height: 1.8; margin-top: 25px; font-size: 15px;">
+                A Nandrolona é um dos pilares fundamentais para a construção de uma base muscular sólida e duradoura. Além do seu potente impacto anabólico e retenção positiva de nitrogênio, ela desempenha um papel crítico na saúde do atleta de alto rendimento: a regeneração articular. Ao estimular a síntese de colágeno e a retenção de fluidos sinoviais, a Nandrolona lubrifica as articulações, permitindo treinos com cargas extremas sem o desconforto das dores crônicas. É o fármaco essencial para protocolos de ganho de volume (bulking) que exigem máxima recuperação sistêmica e proteção estrutural.
+            </p>
+
+            <div style="margin-top: 30px;">
+                <h4 style="color: var(--brand-blue); text-transform: uppercase; font-size: 12px; letter-spacing: 1px; margin-bottom: 15px;">Principais Ativos</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🏗️ Hipertrofia</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🦴 Proteção Articular</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🔋 Recuperação</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">💪 Síntese Proteica</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🧬 Balanço Nitrogenado</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🛡️ Alívio de Dores</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🧱 Volume Muscular</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">✨ Síntese de Colágeno</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<div id="therm" class="product-card">
+        <div style="padding: 30px 30px 10px 30px;">
+            <h2 style="color: var(--dark-gray); font-size: 28px; margin: 0; font-weight: 900;">THERMANITE FULL</h2>
+            <div style="background: #e74c3c; color: white; display: inline-block; padding: 4px 12px; border-radius: 4px; font-size: 14px; font-weight: bold; margin-top: 10px;">
+                30 CAPS / 500MG
+            </div>
+        </div>
+
+        <div class="img-wrapper">
+            <img src="therm.png" alt="Thermanite Full Ultra Premium">
+        </div>
+
+        <div style="padding: 0 30px 30px 30px;">
+            <p style="color: #666; line-height: 1.8; margin-top: 25px; font-size: 15px;">
+                O Thermanite Full é a solução definitiva em termogênese de sinergia avançada. Projetado meticulosamente para atacar a gordura persistente por múltiplas vias metabólicas, este complexo combina estimulantes de elite que elevam drasticamente o gasto calórico basal e a temperatura corporal. Além de uma supressão de apetite altamente eficaz, sua fórmula promove um estado de alerta e foco mental superior, garantindo que mesmo em dietas restritivas, sua performance nos treinos permaneça em nível máximo enquanto o corpo utiliza o tecido adiposo como fonte primária de energia.
+            </p>
+
+            <div style="margin-top: 30px;">
+                <h4 style="color: var(--brand-blue); text-transform: uppercase; font-size: 12px; letter-spacing: 1px; margin-bottom: 15px;">Principais Ativos</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🔥 Burn Extreme</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🚫 Inibidor de Apetite</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">⚡ Foco Mental</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">💧 Efeito Diurético</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🔋 Energia Prolongada</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">📈 Aceleração Metabólica</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">⚔️ Ação Anti-Catabólica</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🧬 Lipólise Ativa</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="clen" class="product-card">
+        <div style="padding: 30px 30px 10px 30px;">
+            <h2 style="color: var(--dark-gray); font-size: 28px; margin: 0; font-weight: 900;">CLENBUTEROL</h2>
+            <div style="background: #e74c3c; color: white; display: inline-block; padding: 4px 12px; border-radius: 4px; font-size: 14px; font-weight: bold; margin-top: 10px;">
+                100ML / ORAL SOLUTION
+            </div>
+        </div>
+
+        <div class="img-wrapper">
+            <img src="clen.png" alt="Clenbuterol 100ml Ultra Premium">
+        </div>
+
+        <div style="padding: 0 30px 30px 30px;">
+            <p style="color: #666; line-height: 1.8; margin-top: 25px; font-size: 15px;">
+                A versão líquida do Clenbuterol Ultra Premium é o padrão ouro para quem busca precisão absoluta e resultados imediatos em protocolos de cutting. Como um potente agonista dos receptores beta-2, ele eleva a taxa metabólica basal e a termogênese a níveis extremos, forçando o corpo a utilizar estoques de gordura como fonte de energia. Sua forma em solução oral garante uma absorção ultra rápida e permite o ajuste milimétrico da dosagem, sendo indispensável para preservar a massa magra enquanto promove uma definição muscular profunda e vascularização aparente.
+            </p>
+
+            <div style="margin-top: 30px;">
+                <h4 style="color: var(--brand-blue); text-transform: uppercase; font-size: 12px; letter-spacing: 1px; margin-bottom: 15px;">Diferenciais & Ativos</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">⚡ Absorção Imediata</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🔥 Queima Calórica</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">✂️ Definição Extrema</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🧪 Ajuste Preciso</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🛡️ Preservação Magra</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🫁 Broncodilatação</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">📉 Lipólise Profunda</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🦾 Densidade Muscular</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+    <div id="dura" class="product-card">
+        <div style="padding: 30px 30px 10px 30px;">
+            <h2 style="color: var(--dark-gray); font-size: 28px; margin: 0; font-weight: 900;">DURATESTON</h2>
+            <div style="background: var(--brand-blue); color: white; display: inline-block; padding: 4px 12px; border-radius: 4px; font-size: 14px; font-weight: bold; margin-top: 10px;">
+                250MG/ML
+            </div>
+        </div>
+
+        <div class="img-wrapper">
+            <img src="dura.png" alt="Durateston Ultra Premium">
+        </div>
+
+        <div style="padding: 0 30px 30px 30px;">
+            <p style="color: #666; line-height: 1.8; margin-top: 25px; font-size: 15px;">
+                A Durateston é a composição mais clássica e versátil da performance mundial, unindo 4 ésteres de testosterona em uma mistura equilibrada. Sua engenharia permite uma liberação multifásica: o pico de energia imediato dos ésteres curtos combinado com a manutenção prolongada dos ésteres longos. O resultado é um ambiente hormonal otimizado para a síntese proteica máxima, ganhos explosivos de força e uma recuperação sistêmica imediata, sendo a base soberana para protocolos de bulking e recomposição corporal.
+            </p>
+
+            <div style="margin-top: 30px;">
+                <h4 style="color: var(--brand-blue); text-transform: uppercase; font-size: 12px; letter-spacing: 1px; margin-bottom: 15px;">Destaques do Produto</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🚀 Explosão</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🏗️ Bulking</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🔋 Vigor</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🧬 Anabolismo</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">⚡ Liberação Gradual</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🦾 Massa Sólida</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🧪 Mix de 4 Ésteres</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">✨ Recuperação Ágil</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   <div id="wins" class="product-card">
+        <div style="padding: 30px 30px 10px 30px;">
+            <h2 style="color: var(--dark-gray); font-size: 28px; margin: 0; font-weight: 900;">WINSTROL</h2>
+            <div style="background: var(--brand-blue); color: white; display: inline-block; padding: 4px 12px; border-radius: 4px; font-size: 14px; font-weight: bold; margin-top: 10px;">
+                50MG/ML
+            </div>
+        </div>
+
+        <div class="img-wrapper">
+            <img src="win.png" alt="Winstrol Ultra Premium">
+        </div>
+
+        <div style="padding: 0 30px 30px 30px;">
+            <p style="color: #666; line-height: 1.8; margin-top: 25px; font-size: 15px;">
+                O Winstrol injetável é o finalizador de ciclos por excelência, projetado para atletas que exigem a perfeição estética. Sua ação é focada em proporcionar o aspecto rígido, denso e fibrado necessário para condições de palco ou estética de alto padrão. Por não aromatizar, ele elimina qualquer rastro de retenção hídrica subcutânea, realçando os cortes musculares e a vascularização. É a ferramenta indispensável para a fase de "polimento", garantindo dureza muscular granítica e uma aparência seca e profunda.
+            </p>
+
+            <div style="margin-top: 30px;">
+                <h4 style="color: var(--brand-blue); text-transform: uppercase; font-size: 12px; letter-spacing: 1px; margin-bottom: 15px;">Efeitos Estéticos & Performance</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">💧 Zero Retenção</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">💎 Rigidez</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">✂️ Definição</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">⚡ Velocidade</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🦾 Musculatura Fibrada</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">💉 Vascularização Acima</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">📉 Redução de SHBG</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🛡️ Preservação de Massa</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="npp" class="product-card">
+        <div style="padding: 30px 30px 10px 30px;">
+            <h2 style="color: var(--dark-gray); font-size: 28px; margin: 0; font-weight: 900;">NPP</h2>
+            <div style="background: var(--brand-blue); color: white; display: inline-block; padding: 4px 12px; border-radius: 4px; font-size: 14px; font-weight: bold; margin-top: 10px;">
+                100MG/ML
+            </div>
+        </div>
+
+        <div class="img-wrapper">
+            <img src="npp.png" alt="NPP Ultra Premium">
+        </div>
+
+        <div style="padding: 0 30px 30px 30px;">
+            <p style="color: #666; line-height: 1.8; margin-top: 25px; font-size: 15px;">
+                O Fenilpropionato de Nandrolona (NPP) é a versão de éster curto da Nandrolona, projetada para atletas que buscam os poderosos benefícios anabólicos da "Deca" com uma resposta fisiológica imediata. O NPP promove ganhos significativos de massa magra e o suporte articular característico da categoria, mas com a vantagem de gerar uma retenção hídrica notavelmente menor. Por sua rápida liberação e tempo de detecção reduzido, ele permite um controle muito mais dinâmico e preciso do ciclo, sendo ideal para protocolos de recomposição corporal e fases que exigem densidade muscular sem abrir mão da saúde articular.
+            </p>
+
+            <div style="margin-top: 30px;">
+                <h4 style="color: var(--brand-blue); text-transform: uppercase; font-size: 12px; letter-spacing: 1px; margin-bottom: 15px;">Principais Ativos</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">⚡ Resposta Rápida</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🏗️ Massa Magra</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🦴 Suporte Articular</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">💧 Menor Retenção</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🧬 Síntese Acelerada</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🦾 Controle Dinâmico</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🔋 Recuperação Ágil</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🧱 Densidade Muscular</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="bold" class="product-card">
+        <div style="padding: 30px 30px 10px 30px;">
+            <h2 style="color: var(--dark-gray); font-size: 28px; margin: 0; font-weight: 900;">BOLDENONE</h2>
+            <div style="background: var(--brand-blue); color: white; display: inline-block; padding: 4px 12px; border-radius: 4px; font-size: 14px; font-weight: bold; margin-top: 10px;">
+                200MG/ML
+            </div>
+        </div>
+
+        <div class="img-wrapper">
+            <img src="bold.png" alt="Boldenone Ultra Premium">
+        </div>
+
+        <div style="padding: 0 30px 30px 30px;">
+            <p style="color: #666; line-height: 1.8; margin-top: 25px; font-size: 15px;">
+                O Undecilenato de Boldenona é o fármaco de escolha para atletas que buscam uma evolução estética constante, sólida e com alto nível de detalhamento. Reconhecida por promover um aumento notável na vascularização e na densidade muscular, a Boldenona atua de forma progressiva, sendo ideal para ciclos de longa duração (bulking limpo). Além de estimular o apetite — fator crucial para o suporte calórico — ela melhora significativamente a resistência muscular através do aumento na produção de glóbulos vermelhos, permitindo treinos mais intensos, volumosos e com oxigenação celular superior.
+            </p>
+
+            <div style="margin-top: 30px;">
+                <h4 style="color: var(--brand-blue); text-transform: uppercase; font-size: 12px; letter-spacing: 1px; margin-bottom: 15px;">Principais Ativos & Benefícios</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">💉 Vascularização</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🏃 Stamina Elevada</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🏗️ Ganhos Sólidos</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🥩 Aumento de Apetite</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🩸 Oxigenação Tecidual</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">💎 Densidade Muscular</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">🧬 Síntese Proteica</div>
+                    <div style="background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: bold;">⏳ Performance Estável</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+<footer style="padding: 30px ; text-align: center; color: #BBB; font-size: 10px; letter-spacing: 2px;">
+    ULTRA PREMIUM PHARMACEUTICAL &copy; 2026
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 800, once: true });
+
+    const sideNav = document.getElementById('sideNav');
+    const overlay = document.getElementById('overlay');
+    const mainSearch = document.getElementById('mainSearch');
+
+    function toggleNav() {
+        sideNav.classList.toggle('open');
+        overlay.classList.toggle('active');
+    }
+
+    function show(id) {
+        const cards = document.querySelectorAll('.product-card');
+        cards.forEach(c => c.classList.remove('active'));
+        
+        const target = document.getElementById(id);
+        if(target) {
+            target.classList.add('active');
+            if(sideNav.classList.contains('open')) toggleNav();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            AOS.refresh();
+        }
+    }
+
+  function doSearch() {
+    const term = document.getElementById('mainSearch').value.toLowerCase();
+    const btns = document.querySelectorAll('.nav-links button');
+
+    btns.forEach(b => {
+        const txt = b.innerText.toLowerCase();
+        b.style.display = txt.includes(term) ? "block" : "none";
+    });
+}
+</script>
+</body>
+</html>
